@@ -132,10 +132,3 @@ def passages(rows, ranked, limit):
         )
         for chunk_id, score in ranked[:limit]
     ]
- 
- 
-def search(owner, document_ids, question, mode="dense", limit=5):
-    if mode != "dense":
-        raise HTTPException(400, "Lesson 3 supports dense retrieval only.")
-    rows = selected_chunks(owner, document_ids)
-    return passages(rows, dense_candidates(question, rows), limit)

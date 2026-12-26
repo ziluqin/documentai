@@ -20,7 +20,7 @@ A full-stack retrieval-augmented generation (RAG) app for researching PDFs. Uplo
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     UI["Browser<br/>React and CopilotKit"] --> Next["Next.js server<br/>route handlers"]
     Next -->|"documents, search, web search"| API["FastAPI service"]
     Next -->|"AG-UI event stream"| Agent["Google ADK agent<br/>(inside FastAPI)"]
